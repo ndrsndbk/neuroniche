@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neuro Niche</title>
+  <meta name="description" content="A strengths-based hub for neurodiversity-affirming learning, connection, and support." />
+  <!-- Tailwind via CDN for speed; can migrate to build pipeline later -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Calming palette: muted sage, teal, sand, white */
+      --sage:#DDE6D5; --teal:#2E7D7C; --sand:#F3EEE6; --ink:#0F172A;
+    }
+    html {font-family: 'Lexend', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    .glass{backdrop-filter: saturate(180%) blur(12px); background: rgba(255,255,255,0.65)}
+      /* Mobile safety: prevent horizontal overflow on embeds */
+    html, body { width:100%; }
+    img, video, iframe { max-width:100%; height:auto; }
+    * { box-sizing: border-box; }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased touch-pan-y bg-[var(--sand)] text-[var(--ink)]">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-black/5 bg-white/75 glass">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <!-- ensure no overflow on small screens -->
+      <a href="#home" class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--sage)] ring-1 ring-black/10">🧠</span>
+        <span class="text-xl font-semibold">Neuro Niche</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:opacity-70" href="#learn">Learn</a>
+        <a class="hover:opacity-70" href="#read">Read</a>
+        <a class="hover:opacity-70" href="#connect">Connect</a>
+        <a class="hover:opacity-70" href="#directory">Directory</a>
+        <a class="hover:opacity-70" href="#workshops">Workshops</a>
+        <a class="hover:opacity-70" href="#about">About</a>
+        <a class="inline-flex items-center gap-2 rounded-full bg-[var(--teal)] px-3 py-2 text-white" href="#get-started">Get started</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-black/10">☰</button>
+    </div>
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-black/5 bg-white/90">
+      <div class="mx-auto max-w-7xl px-4 py-2 grid grid-cols-2 gap-2 text-sm">
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#learn">Learn</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#read">Read</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#connect">Connect</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#directory">Directory</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#workshops">Workshops</a>
+        <a class="rounded-lg px-3 py-2 hover:bg-black/5" href="#about">About</a>
+        <a class="col-span-2 rounded-lg bg-[var(--teal)] px-3 py-2 text-center text-white" href="#get-started">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 grid md:grid-cols-2 items-center gap-6">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-semibold leading-tight">A neurodiversity‑affirming hub for learning, connection & support</h1>
+        <p class="mt-3 text-base/7 text-black/70">Evidence‑informed resources, services, workshops, and community spaces designed around strengths and belonging.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#connect" class="inline-flex items-center gap-2 rounded-xl bg-[var(--teal)] px-4 py-3 text-white shadow-sm">Join a group</a>
+          <button data-modal="bookModal" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 ring-1 ring-black/10">Book a call</button>
+          <a href="#app-launcher" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 ring-1 ring-black/10">Try a mini‑lesson</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl ring-1 ring-black/10 bg-white">
+          <!-- Drop your Loom/video embed below. Replace the placeholder DIV with your iframe/video tag. -->
+          <div class="h-full w-full grid place-items-center p-6 text-center">
+            <p class="text-sm text-black/60">Place your About video here (Loom/MP4).<br/>Use the <code>#demo-embed</code> comment in the code to find where to paste it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick actions -->
+  <section id="get-started" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-6">
+    <div class="grid sm:grid-cols-3 gap-4">
+      <a href="#learn" class="rounded-2xl bg-white p-5 ring-1 ring-black/10 hover:shadow-sm">
+        <div class="text-2xl">📚</div>
+        <h3 class="mt-2 font-semibold">Explore the Resource Library</h3>
+        <p class="text-sm text-black/60">Foundations, practice guides, lived‑experience voices.</p>
+      </a>
+      <a href="#directory" class="rounded-2xl bg-white p-5 ring-1 ring-black/10 hover:shadow-sm">
+        <div class="text-2xl">🧑‍⚕️</div>
+        <h3 class="mt-2 font-semibold">Find an affirming professional</h3>
+        <p class="text-sm text-black/60">Search by region and specialization.</p>
+      </a>
+      <a href="#workshops" class="rounded-2xl bg-white p-5 ring-1 ring-black/10 hover:shadow-sm">
+        <div class="text-2xl">🧪</div>
+        <h3 class="mt-2 font-semibold">Join a workshop</h3>
+        <p class="text-sm text-black/60">Skills‑based, reflective learning for parents, educators, teams.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Learn / Resource Library -->
+  <section id="learn" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+      <div>
+        <h2 class="text-2xl font-semibold">Resource Library</h2>
+        <p class="text-sm text-black/60">Curated collections by theme and audience.</p>
+      </div>
+      <div class="flex w-full sm:w-auto flex-wrap gap-2">
+        <input id="resourceSearch" type="search" placeholder="Search resources" class="w-full sm:w-72 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm" />
+        <select id="resourceFilter" class="w-full sm:w-auto rounded-xl border border-black/10 bg-white px-2 py-2 text-sm">
+        <input id="resourceSearch" type="search" placeholder="Search resources" class="w-44 sm:w-72 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm" />
+        <select id="resourceFilter" class="rounded-xl border border-black/10 bg-white px-2 py-2 text-sm">
+          <option value="all">All</option>
+          <option>Foundations</option>
+          <option>Practice</option>
+          <option>Lived Experience</option>
+          <option>Podcasts</option>
+          <option>Books</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="resourceGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Cards (sample placeholders) -->
+      <article data-tags="Foundations" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Foundations of Neurodiversity</h3>
+        <p class="mt-1 text-sm text-black/60">Key readings and paradigm overviews.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Open collection</a>
+      </article>
+      <article data-tags="Practice" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Neuro‑affirming Practice</h3>
+        <p class="mt-1 text-sm text-black/60">OT, SLP, psychology, education.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Open collection</a>
+      </article>
+      <article data-tags="Lived Experience" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Lived Experience Voices</h3>
+        <p class="mt-1 text-sm text-black/60">Blogs, podcasts, books by ND authors.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Open collection</a>
+      </article>
+      <article data-tags="Podcasts" class="hidden rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Listen & Learn</h3>
+        <p class="mt-1 text-sm text-black/60">Talks and podcasts to bookmark.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Open collection</a>
+      </article>
+      <article data-tags="Books" class="hidden rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Book Shelf</h3>
+        <p class="mt-1 text-sm text-black/60">Sortable by age group.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Open collection</a>
+      </article>
+    </div>
+    <div class="mt-5 text-center">
+      <button id="loadMoreResources" class="rounded-xl bg-white px-4 py-2 text-sm ring-1 ring-black/10">Load more</button>
+    </div>
+  </section>
+
+  <!-- Read / Blog -->
+  <section id="read" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-semibold">Blog & Reflection</h2>
+    <p class="text-sm text-black/60">Thoughtful posts blending professional insight and lived experience.</p>
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Designing for belonging in schools</h3>
+        <p class="mt-1 text-sm text-black/60">A lens for inclusive environments.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Read</a>
+      </article>
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Executive functioning, redefined</h3>
+        <p class="mt-1 text-sm text-black/60">From deficits to strengths‑based supports.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Read</a>
+      </article>
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Sensory inclusion beyond checklists</h3>
+        <p class="mt-1 text-sm text-black/60">Toward nervous‑system safety and joy.</p>
+        <a class="mt-3 inline-block text-sm text-[var(--teal)] underline" href="#">Read</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Connect / Community -->
+  <section id="connect" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-2xl font-semibold">Community Connection</h2>
+        <p class="text-sm text-black/60">Support circles and interest‑sharing groups, moderated and affirming.</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><span>🌿</span><span>Parent & caregiver circles</span></li>
+          <li class="flex items-start gap-3"><span>🏫</span><span>Educator forums & UDL exchange</span></li>
+          <li class="flex items-start gap-3"><span>💼</span><span>Workplace & adult ND support</span></li>
+        </ul>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Join a group</a>
+          <a href="#" class="rounded-xl bg-white px-4 py-2 ring-1 ring-black/10">Follow updates</a>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Have a question?</h3>
+        <p class="mt-1 text-sm text-black/60">Send a message and we’ll point you to resources or people.</p>
+        <form class="mt-3 grid gap-3">
+          <input required placeholder="Your email" class="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm" />
+          <textarea required placeholder="What do you need help with?" class="min-h-[96px] rounded-xl border border-black/10 bg-white px-3 py-2 text-sm"></textarea>
+          <button class="rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory / Recommended Services -->
+  <section id="directory" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+      <div>
+        <h2 class="text-2xl font-semibold">Recommended Services</h2>
+        <p class="text-sm text-black/60">A vetted directory of affirming professionals.</p>
+      </div>
+      <div class="flex w-full sm:w-auto flex-wrap gap-2">
+        <input id="dirSearch" type="search" placeholder="Search by region, e.g. Cape Town" class="w-full sm:w-72 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm" />
+        <select id="dirFilter" class="w-full sm:w-auto rounded-xl border border-black/10 bg-white px-2 py-2 text-sm">
+        <input id="dirSearch" type="search" placeholder="Search by region, e.g. Cape Town" class="w-44 sm:w-72 rounded-xl border border-black/10 bg-white px-3 py-2 text-sm" />
+        <select id="dirFilter" class="rounded-xl border border-black/10 bg-white px-2 py-2 text-sm">
+          <option value="all">All</option>
+          <option>Occupational Therapy</option>
+          <option>Speech & Language Therapy</option>
+          <option>Psychology</option>
+          <option>Education</option>
+          <option>Workplace Coaching</option>
+          <option>Parent/Caregiver Coaching</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="dirList" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Sample directory cards -->
+      <article data-tags="Occupational Therapy;Cape Town" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Emma A. — OT (ND‑affirming)</h3>
+        <p class="mt-1 text-sm text-black/60">Sensory & strengths‑based practice • Vietnam, Remote</p>
+        <a href="#" class="mt-3 inline-block text-sm text-[var(--teal)] underline">View profile</a>
+      </article>
+      <article data-tags="Speech & Language Therapy;Johannesburg" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Veronica — SLP (AAC, gestalt)</h3>
+        <p class="mt-1 text-sm text-black/60">Communication supports •Vietnam, Remote</p>
+        <a href="#" class="mt-3 inline-block text-sm text-[var(--teal)] underline">View profile</a>
+      </article>
+      <article data-tags="Psychology;Remote" class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Grant P. — Psychologist</h3>
+        <p class="mt-1 text-sm text-black/60">Trauma‑informed, neuro‑affirming • Australia, Remote</p>
+        <a href="#" class="mt-3 inline-block text-sm text-[var(--teal)] underline">View profile</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Workshops -->
+  <section id="workshops" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-semibold">Learning & Workshops</h2>
+    <p class="text-sm text-black/60">Virtual support groups and skills‑based learning.</p>
+    <div class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Regulation & Co‑regulation</h3>
+        <p class="mt-1 text-sm text-black/60">Parents • 90‑min live session</p>
+        <button class="mt-3 rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Register</button>
+      </article>
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Inclusive Communication</h3>
+        <p class="mt-1 text-sm text-black/60">Educators & therapists • 2 hrs</p>
+        <button class="mt-3 rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Register</button>
+      </article>
+      <article class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Strengths‑based Goal Setting</h3>
+        <p class="mt-1 text-sm text-black/60">Leaders & teams • 2 hrs</p>
+        <button class="mt-3 rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Register</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- App Launcher (for future educational web apps) -->
+  <section id="app-launcher" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-2xl font-semibold">Mini‑Lessons & Interactive Tools</h2>
+          <p class="text-sm text-black/60">Launch lightweight web apps from here. Add new modules over time.</p>
+        </div>
+        <div class="flex gap-3 text-sm">
+          <button class="rounded-xl bg-white px-4 py-2 ring-1 ring-black/10" data-modal="demoModal">Preview UX</button>
+          <a href="#" class="rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Open starter app</a>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="rounded-xl border border-black/10 p-4">
+          <h3 class="font-semibold">Sensory Check‑in</h3>
+          <p class="mt-1 text-sm text-black/60">A quick tool to map energy & needs.</p>
+          <a href="#" class="mt-2 inline-block text-sm text-[var(--teal)] underline">Launch</a>
+        </article>
+        <article class="rounded-xl border border-black/10 p-4">
+          <h3 class="font-semibold">Executive Supports Planner</h3>
+          <p class="mt-1 text-sm text-black/60">Match supports to contexts.</p>
+          <a href="#" class="mt-2 inline-block text-sm text-[var(--teal)] underline">Launch</a>
+        </article>
+        <article class="rounded-xl border border-black/10 p-4">
+          <h3 class="font-semibold">Belonging by Design</h3>
+          <p class="mt-1 text-sm text-black/60">UDL micro‑course sampler.</p>
+          <a href="#" class="mt-2 inline-block text-sm text-[var(--teal)] underline">Launch</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="md:col-span-2">
+        <h2 class="text-2xl font-semibold">About</h2>
+        <p class="mt-2 text-sm text-black/70">Created by a neurodivergent occupational therapist, parent, and global citizen. We connect evidence‑based practice with lived experience to build accessible and affirming systems of support across homes, schools, and workplaces.</p>
+      </div>
+      <aside class="rounded-2xl bg-white p-5 ring-1 ring-black/10">
+        <h3 class="font-semibold">Principles</h3>
+        <ul class="mt-2 space-y-2 text-sm text-black/70">
+          <li>Strengths‑based</li>
+          <li>Safety & belonging</li>
+          <li>Accessibility first</li>
+          <li>Co‑design with community</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="mt-6 border-t border-black/10 bg-white/60">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-black/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© <span id="y"></span> Neuro Niche. All rights reserved.</p>
+      <div class="flex items-center gap-3">
+        <a href="#" class="hover:opacity-70">Privacy</a>
+        <a href="#" class="hover:opacity-70">Contact</a>
+        <a href="#" class="hover:opacity-70">Subscribe</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book a call modal -->
+  <dialog id="bookModal" class="rounded-2xl p-0 backdrop:bg-black/30">
+    <div class="w-[92vw] max-w-lg rounded-2xl bg-white p-6 overflow-hidden">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Book a call</h3>
+        <button data-close class="rounded-lg px-2 py-1 text-black/60">✕</button>
+      </div>
+      <p class="mt-1 text-sm text-black/60">Pick a time and we’ll send a calendar invite.</p>
+      <form class="mt-4 grid gap-3 text-sm">
+        <input required placeholder="Name" class="rounded-xl border border-black/10 px-3 py-2" />
+        <input required type="email" placeholder="Email" class="rounded-xl border border-black/10 px-3 py-2" />
+        <input required type="datetime-local" class="rounded-xl border border-black/10 px-3 py-2" />
+        <button class="rounded-xl bg-[var(--teal)] px-4 py-2 text-white">Request</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- UX demo modal -->
+  <dialog id="demoModal" class="rounded-2xl p-0 backdrop:bg-black/30">
+    <div class="w-[92vw] max-w-3xl rounded-2xl bg-white p-3 sm:p-4 overflow-hidden">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">UX Preview</h3>
+        <button data-close class="rounded-lg px-2 py-1 text-black/60">✕</button>
+      </div>
+      <div class="mt-3 aspect-video w-full overflow-hidden rounded-xl ring-1 ring-black/10 bg-black/5">
+        <!-- Paste your Loom/MP4 embed here to preview inside the site -->
+        <div class="h-full w-full grid place-items-center p-6 text-center">
+          <p class="text-sm text-black/60">Drop your screen video URL here (iframe/video).</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click',()=> mobileNav.classList.toggle('hidden'));
+
+    // Simple modals
+    document.querySelectorAll('[data-modal]').forEach(btn=>{
+      const id = btn.getAttribute('data-modal');
+      const dlg = document.getElementById(id);
+      btn.addEventListener('click',()=> dlg.showModal());
+      dlg.querySelector('[data-close]').addEventListener('click',()=> dlg.close());
+    });
+
+    // Load more resources
+    const loadMoreBtn = document.getElementById('loadMoreResources');
+    const hiddenCards = () => Array.from(document.querySelectorAll('#learn [data-tags].hidden'));
+    loadMoreBtn.addEventListener('click', () => {
+      hiddenCards().slice(0,3).forEach(el=> el.classList.remove('hidden'));
+      if(hiddenCards().length === 0){ loadMoreBtn.disabled=true; loadMoreBtn.textContent='All caught up'; }
+    });
+
+    // Resource filter & search
+    const resourceSearch = document.getElementById('resourceSearch');
+    const resourceFilter = document.getElementById('resourceFilter');
+    function filterResources(){
+      const q = resourceSearch.value.toLowerCase();
+      const tag = resourceFilter.value;
+      document.querySelectorAll('#resourceGrid [data-tags]').forEach(card=>{
+        const matchesTag = (tag==='all') || card.dataset.tags.includes(tag);
+        const matchesQuery = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(matchesTag && matchesQuery));
+      });
+    }
+    resourceSearch.addEventListener('input', filterResources);
+    resourceFilter.addEventListener('change', filterResources);
+
+    // Directory filter & search
+    const dirSearch = document.getElementById('dirSearch');
+    const dirFilter = document.getElementById('dirFilter');
+    function filterDirectory(){
+      const q = dirSearch.value.toLowerCase();
+      const tag = dirFilter.value;
+      document.querySelectorAll('#dirList [data-tags]').forEach(card=>{
+        const tags = card.dataset.tags.toLowerCase();
+        const matchesTag = (tag==='all') || tags.includes(tag.toLowerCase());
+        const matchesQuery = tags.includes(q) || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(matchesTag && matchesQuery));
+      });
+    }
+    dirSearch.addEventListener('input', filterDirectory);
+    dirFilter.addEventListener('change', filterDirectory);
+  </script>
+</body>
+</html>
